@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Shopee</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fb;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .upload-box {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .item {
+            background: #f9fafc;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item input {
+            width: 60px;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        .btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .download-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #2196F3;
+            color: white;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #1976d2;
+        }
+
+        .section-title {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>📊 Upload báo cáo Shopee</h2>
+
+        <form method="post" action="/upload" enctype="multipart/form-data">
+
+            <!-- Upload -->
+            <div class="upload-box">
+                📁 Chọn file Excel báo cáo<br>
+                <input type="file" name="file" required>
+            </div>
+
+            <!-- Thủy input -->
+            <div class="section-title">👧 Số lượng Thủy làm</div>
+
+            <div class="grid">
+
+                <div class="item">
+                    <span>Nấm Mini</span>
+                    <input type="number" name="thuy_Nấm Mini" value="0">
+                </div>
+
+                <div class="item">
+                    <span>Thú Ú Nu</span>
+                    <input type="number" name="thuy_Thú Ú Nu" value="0">
+                </div>
+
+                <div class="item">
+                    <span>Thú ú mini</span>
+                    <input type="number" name="thuy_Thú ú mini" value="0">
+                </div>
+
+                <div class="item">
+                    <span>Bạch Tuộc Mini</span>
+                    <input type="number" name="thuy_Bạch Tuộc Mini" value="0">
+                </div>
+
+                <div class="item">
+                    <span>Chim cánh cụt</span>
+                    <input type="number" name="thuy_Chim cánh cụt" value="0">
+                </div>
+
+                <div class="item">
+                    <span>Bóng Thể Thao</span>
+                    <input type="number" name="thuy_Bóng Thể Thao" value="0">
+                </div>
+
+                <div class="item">
+                    <span>Thú Dễ Thương</span>
+                    <input type="number" name="thuy_Thú Dễ Thương" value="0">
+                </div>
+
+                <div class="item">
+                    <span>Cặp Đôi</span>
+                    <input type="number" name="thuy_Cặp Đôi" value="0">
+                </div>
+
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn">🚀 Phân tích ngay</button>
+
+        </form>
+
+        <!-- Download -->
+        <a href="/template/template.xlsx" download>
+            <button class="download-btn">📥 Tải file template</button>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
